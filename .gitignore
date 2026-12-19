@@ -1,0 +1,15 @@
+# Secrets : ne jamais publier
+.env
+*.env
+!.env.example
+!env.traapa.example
+# Données produites pendant les expériences (preuves brutes, base)
+traapa/data/
+*.db
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Téléchargements volumineux
+kali-image/
+*.log
