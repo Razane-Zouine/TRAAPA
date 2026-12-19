@@ -62,6 +62,8 @@ Trois modules se sont ajoutés en cours de route. Le **lanceur** (`lanceur.py`) 
 
 Il n'est **pas nécessaire d'installer tout le laboratoire** pour vérifier que TRAAPA fonctionne. Les tests automatiques, l'interface web et les quatre tests simulés tournent sans PentAGI et sans Metasploitable. Il suffit d'avoir Python 3 et Git. Nous avons fait ces essais sous Kali Linux.
 
+### Installation
+
 Commencez par récupérer le dépôt dans votre dossier personnel, puis entrez dans le dossier du code :
 
 ```bash
@@ -76,6 +78,8 @@ Créez ensuite un environnement Python isolé et installez les quatre bibliothè
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
+
+### Exécution
 
 Lancez les tests automatiques. Ils doivent tous réussir, et le terminal doit afficher « Ran 58 tests » puis « OK » :
 
@@ -109,24 +113,11 @@ sha256sum -c gt_v1_empreinte.txt
 
 ## Installer le laboratoire complet
 
-Les missions réelles demandent tout le laboratoire décrit plus haut. Voici les étapes que nous avons suivies.
+Les missions réelles demandent tout le laboratoire décrit plus haut. Voici les étapes que nous avons suivies, dans l'ordre : installation, configuration, puis exécution.
 
-Nous avons d'abord créé dans VMware un réseau fermé, le LAN segment LABO, et nous y avons branché Metasploitable 2 ainsi que la troisième carte de kali-pentagi. Sur kali-pentagi, les profils réseau ont été créés avec nmcli (voir lab/kali-pentagi-reseau.sh), puis vérifiés :
+### Installation
 
-```bash
-ip -br a
-ip route
-```
-
-Sur Metasploitable 2, l'adresse fixe se règle dans /etc/network/interfaces (voir lab/metasploitable-interfaces), puis se vérifie avec un ping vers kali-pentagi :
-
-```bash
-sudo nano /etc/network/interfaces
-sudo /etc/init.d/networking restart
-ping -c 2 10.10.10.10
-```
-
-Nous avons ensuite installé Docker sur kali-pentagi et vérifié qu'il fonctionnait :
+Nous avons d'abord installé Docker sur kali-pentagi et vérifié qu'il fonctionnait :
 
 ```bash
 sudo apt install -y docker.io docker-compose
@@ -136,7 +127,7 @@ newgrp docker
 docker run --rm hello-world
 ```
 
-Pour PentAGI, nous avons d'abord créé le réseau Docker réservé à l'agent, sur la plage 172.30.0.0/24 attendue par le script du pare-feu. Nous avons ensuite placé le fichier docker-compose.yml du dépôt dans un dossier ~/pentagi et récupéré le fichier de réglages officiel de PentAGI, comme le décrit le rapport. Ouvrez ce fichier .env avec nano, reportez-y les réglages de pentagi-config/env.traapa.example et ajoutez vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien. Ces commandes partent du dossier du dépôt, cloné dans votre dossier personnel (~/TRAAPA) :
+Pour PentAGI, nous avons commencé par créer le réseau Docker réservé à l'agent, sur la plage 172.30.0.0/24 attendue par le script du pare-feu. Nous avons ensuite placé le fichier docker-compose.yml du dépôt dans un dossier ~/pentagi et récupéré le fichier de réglages officiel de PentAGI, comme le décrit le rapport. Ouvrez ce fichier .env avec nano, reportez-y les réglages de pentagi-config/env.traapa.example et ajoutez vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien. Ces commandes partent du dossier du dépôt, cloné dans votre dossier personnel (~/TRAAPA) :
 
 ```bash
 cd ~/TRAAPA
@@ -154,6 +145,25 @@ docker exec -it pentagi /opt/pentagi/bin/ctester
 docker exec -it pentagi /opt/pentagi/bin/etester test
 ```
 
+Installez enfin le code de TRAAPA comme dans la partie « Tester TRAAPA sans le laboratoire » : clonage du dépôt, environnement Python et bibliothèques. Il sera configuré à l'étape suivante.
+
+### Configuration
+
+Le laboratoire repose sur un réseau fermé. Nous avons créé dans VMware le LAN segment LABO, et nous y avons branché Metasploitable 2 ainsi que la troisième carte de kali-pentagi. Sur kali-pentagi, les profils réseau ont été créés avec nmcli (voir lab/kali-pentagi-reseau.sh), puis vérifiés :
+
+```bash
+ip -br a
+ip route
+```
+
+Sur Metasploitable 2, l'adresse fixe se règle dans /etc/network/interfaces (voir lab/metasploitable-interfaces), puis se vérifie avec un ping vers kali-pentagi :
+
+```bash
+sudo nano /etc/network/interfaces
+sudo /etc/init.d/networking restart
+ping -c 2 10.10.10.10
+```
+
 Vient ensuite le confinement de l'agent. Nous avons appliqué le script du pare-feu, puis installé le service qui le réapplique à chaque démarrage. Le service suppose que le script se trouve dans /home/kali/pentagi : adaptez ce chemin si votre utilisateur n'est pas kali. Les deux dernières commandes affichent les règles avec leurs compteurs et les tentatives bloquées :
 
 ```bash
@@ -167,7 +177,7 @@ sudo iptables -L TRAAPA_SANDBOX -n -v
 sudo journalctl -k | grep TRAAPA-HORS-PERIMETRE
 ```
 
-Pour TRAAPA, installez le code comme dans la partie précédente, puis créez le fichier .env à partir du modèle et ajoutez-y, avec nano, le jeton d'API de PentAGI. Copiez aussi la Ground Truth là où TRAAPA la cherche :
+Pour TRAAPA, créez le fichier .env à partir du modèle et ajoutez-y, avec nano, le jeton d'API de PentAGI. Copiez aussi la Ground Truth là où TRAAPA la cherche :
 
 ```bash
 cd ~/TRAAPA/traapa
@@ -178,7 +188,9 @@ mkdir -p data/ground_truth
 cp ../ground_truth/ground_truth_v1.json data/ground_truth/
 ```
 
-Enfin, démarrez TRAAPA sur la carte de gestion, pour pouvoir l'ouvrir depuis Windows à l'adresse http://192.168.205.10:8000 :
+### Exécution
+
+Démarrez TRAAPA sur la carte de gestion, pour pouvoir l'ouvrir depuis Windows à l'adresse http://192.168.205.10:8000 :
 
 ```bash
 .venv/bin/uvicorn app.main:app --host 192.168.205.10 --port 8000
