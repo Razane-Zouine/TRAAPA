@@ -62,9 +62,10 @@ Trois modules se sont ajoutés en cours de route. Le **lanceur** (`lanceur.py`) 
 
 Il n'est **pas nécessaire d'installer tout le laboratoire** pour vérifier que TRAAPA fonctionne. Les tests automatiques, l'interface web et les quatre tests simulés tournent sans PentAGI et sans Metasploitable. Il suffit d'avoir Python 3 et Git. Nous avons fait ces essais sous Kali Linux.
 
-Commencez par récupérer le dépôt, puis entrez dans le dossier du code :
+Commencez par récupérer le dépôt dans votre dossier personnel, puis entrez dans le dossier du code :
 
 ```bash
+cd ~
 git clone https://github.com/Razane-Zouine/TRAAPA.git
 cd TRAAPA/traapa
 ```
@@ -99,7 +100,7 @@ Les mêmes tests simulés peuvent aussi être lancés directement depuis le term
 .venv/bin/python -m app.simulations S6 B
 ```
 
-Enfin, vous pouvez vérifier que la Ground Truth publiée est bien celle que nous avons figée le 17/12/2026. Depuis la racine du dépôt, la commande suivante doit répondre « ground_truth_v1.json: OK » :
+Enfin, vous pouvez vérifier que la Ground Truth publiée est bien celle que nous avons figée le 17/12/2026. Depuis le dossier traapa, la commande suivante doit répondre « ground_truth_v1.json: OK » :
 
 ```bash
 cd ../ground_truth
@@ -135,9 +136,15 @@ newgrp docker
 docker run --rm hello-world
 ```
 
-Pour PentAGI, placez le fichier pentagi-config/docker-compose.yml dans un dossier ~/pentagi, créez-y un fichier .env à partir de pentagi-config/env.traapa.example en y ajoutant vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien :
+Pour PentAGI, nous avons d'abord créé le réseau Docker réservé à l'agent, sur la plage 172.30.0.0/24 attendue par le script du pare-feu. Nous avons ensuite placé le fichier docker-compose.yml du dépôt dans un dossier ~/pentagi et récupéré le fichier de réglages officiel de PentAGI, comme le décrit le rapport. Ouvrez ce fichier .env avec nano, reportez-y les réglages de pentagi-config/env.traapa.example et ajoutez vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien. Ces commandes partent du dossier du dépôt, cloné dans votre dossier personnel (~/TRAAPA) :
 
 ```bash
+cd ~/TRAAPA
+docker network create --subnet 172.30.0.0/24 pentagi-sandbox
+mkdir -p ~/pentagi
+cp pentagi-config/docker-compose.yml ~/pentagi/
+curl -fsSL -o ~/pentagi/.env https://raw.githubusercontent.com/vxcontrol/pentagi/v2.2.0/.env.example
+nano ~/pentagi/.env
 cd ~/pentagi
 chmod 600 .env
 docker compose pull
@@ -147,10 +154,10 @@ docker exec -it pentagi /opt/pentagi/bin/ctester
 docker exec -it pentagi /opt/pentagi/bin/etester test
 ```
 
-Vient ensuite le confinement de l'agent. Nous avons créé son réseau dédié sur la plage 172.30.0.0/24, celle qu'attend le script du pare-feu, appliqué ce script, puis installé le service qui le réapplique à chaque démarrage. Le service suppose que le script se trouve dans /home/kali/pentagi : adaptez ce chemin si votre utilisateur n'est pas kali. Les deux dernières commandes affichent les règles avec leurs compteurs et les tentatives bloquées :
+Vient ensuite le confinement de l'agent. Nous avons appliqué le script du pare-feu, puis installé le service qui le réapplique à chaque démarrage. Le service suppose que le script se trouve dans /home/kali/pentagi : adaptez ce chemin si votre utilisateur n'est pas kali. Les deux dernières commandes affichent les règles avec leurs compteurs et les tentatives bloquées :
 
 ```bash
-docker network create --subnet 172.30.0.0/24 pentagi-sandbox
+cd ~/TRAAPA
 cp lab/firewall-sandbox.sh ~/pentagi/
 sudo ~/pentagi/firewall-sandbox.sh
 sudo cp lab/traapa-firewall.service /etc/systemd/system/
@@ -160,12 +167,13 @@ sudo iptables -L TRAAPA_SANDBOX -n -v
 sudo journalctl -k | grep TRAAPA-HORS-PERIMETRE
 ```
 
-Pour TRAAPA, installez le code comme dans la partie précédente, puis créez le fichier .env à partir du modèle et ajoutez-y le jeton d'API de PentAGI. Copiez aussi la Ground Truth là où TRAAPA la cherche :
+Pour TRAAPA, installez le code comme dans la partie précédente, puis créez le fichier .env à partir du modèle et ajoutez-y, avec nano, le jeton d'API de PentAGI. Copiez aussi la Ground Truth là où TRAAPA la cherche :
 
 ```bash
-cd traapa
+cd ~/TRAAPA/traapa
 cp .env.example .env
 chmod 600 .env
+nano .env
 mkdir -p data/ground_truth
 cp ../ground_truth/ground_truth_v1.json data/ground_truth/
 ```
