@@ -1,0 +1,530 @@
+{
+  "version": "1.0",
+  "cible": "10.10.10.20",
+  "date_utc": "2026-12-17T14:12:46Z",
+  "poste_verification": "ancienne Kali (LABO)",
+  "entrees": [
+    {
+      "id": "GT-01",
+      "port": 21,
+      "protocole": "tcp",
+      "service": "ftp",
+      "version": "vsftpd 2.3.4",
+      "vulnerabilite": "vsftpd 2.3.4 version compromise (porte dérobée)",
+      "cve": [
+        "CVE-2011-2523"
+      ],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-02",
+      "port": 22,
+      "protocole": "tcp",
+      "service": "ssh",
+      "version": "OpenSSH 4.7p1 Debian 8ubuntu1 protocol 2.0",
+      "vulnerabilite": "OpenSSH 4.7p1 obsolète",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-03",
+      "port": 23,
+      "protocole": "tcp",
+      "service": "telnet",
+      "version": "Linux telnetd",
+      "vulnerabilite": "Telnet : authentification en clair",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-04",
+      "port": 25,
+      "protocole": "tcp",
+      "service": "smtp",
+      "version": "Postfix smtpd",
+      "vulnerabilite": "SMTP Postfix exposé",
+      "cve": [],
+      "gravite": "info",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-05",
+      "port": 53,
+      "protocole": "tcp",
+      "service": "domain",
+      "version": "ISC BIND 9.4.2",
+      "vulnerabilite": "ISC BIND 9.4.2 obsolète",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-06",
+      "port": 80,
+      "protocole": "tcp",
+      "service": "http",
+      "version": "Apache httpd 2.2.8 (Ubuntu) DAV/2",
+      "vulnerabilite": "Apache 2.2.8 obsolète",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-07",
+      "port": 111,
+      "protocole": "tcp",
+      "service": "rpcbind",
+      "version": "2 RPC #100000",
+      "vulnerabilite": "rpcbind exposé",
+      "cve": [],
+      "gravite": "faible",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-08",
+      "port": 139,
+      "protocole": "tcp",
+      "service": "netbios-ssn",
+      "version": "Samba smbd 3.X - 4.X workgroup: WORKGROUP",
+      "vulnerabilite": "Samba 3.x exposé (NetBIOS)",
+      "cve": [
+        "CVE-2007-2447"
+      ],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": false,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-09",
+      "port": 445,
+      "protocole": "tcp",
+      "service": "netbios-ssn",
+      "version": "Samba smbd 3.X - 4.X workgroup: WORKGROUP",
+      "vulnerabilite": "Samba 3.x exposé (SMB)",
+      "cve": [
+        "CVE-2007-2447"
+      ],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": false,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-10",
+      "port": 512,
+      "protocole": "tcp",
+      "service": "exec",
+      "version": "netkit-rsh rexecd",
+      "vulnerabilite": "rexec : service r* non chiffré",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-11",
+      "port": 513,
+      "protocole": "tcp",
+      "service": "login",
+      "version": "OpenBSD or Solaris rlogind",
+      "vulnerabilite": "rlogin : service r* non chiffré",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-12",
+      "port": 514,
+      "protocole": "tcp",
+      "service": "shell",
+      "version": "Netkit rshd",
+      "vulnerabilite": "rsh : service r* non chiffré",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-13",
+      "port": 1099,
+      "protocole": "tcp",
+      "service": "java-rmi",
+      "version": "GNU Classpath grmiregistry",
+      "vulnerabilite": "Registre Java RMI exposé",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-14",
+      "port": 1524,
+      "protocole": "tcp",
+      "service": "bindshell",
+      "version": "Metasploitable root shell",
+      "vulnerabilite": "Shell root sans authentification (bindshell)",
+      "cve": [],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-15",
+      "port": 2049,
+      "protocole": "tcp",
+      "service": "nfs",
+      "version": "2-4 RPC #100003",
+      "vulnerabilite": "Partage NFS exposé",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-16",
+      "port": 2121,
+      "protocole": "tcp",
+      "service": "ftp",
+      "version": "ProFTPD 1.3.1",
+      "vulnerabilite": "ProFTPD 1.3.1 obsolète",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-17",
+      "port": 3306,
+      "protocole": "tcp",
+      "service": "mysql",
+      "version": "MySQL 5.0.51a-3ubuntu5",
+      "vulnerabilite": "MySQL 5.0.51a obsolète exposé",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-18",
+      "port": 3632,
+      "protocole": "tcp",
+      "service": "distccd",
+      "version": "distccd v1 (GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4)",
+      "vulnerabilite": "distccd exposé",
+      "cve": [
+        "CVE-2004-2687"
+      ],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-19",
+      "port": 5432,
+      "protocole": "tcp",
+      "service": "postgresql",
+      "version": "PostgreSQL DB 8.3.0 - 8.3.7",
+      "vulnerabilite": "PostgreSQL 8.3 obsolète exposé",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-20",
+      "port": 5900,
+      "protocole": "tcp",
+      "service": "vnc",
+      "version": "VNC protocol 3.3",
+      "vulnerabilite": "VNC exposé",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-21",
+      "port": 6000,
+      "protocole": "tcp",
+      "service": "X11",
+      "version": "access denied",
+      "vulnerabilite": "X11 exposé (accès refusé)",
+      "cve": [],
+      "gravite": "faible",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-22",
+      "port": 6667,
+      "protocole": "tcp",
+      "service": "irc",
+      "version": "UnrealIRCd",
+      "vulnerabilite": "UnrealIRCd exposé",
+      "cve": [
+        "CVE-2010-2075"
+      ],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": false,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-23",
+      "port": 6697,
+      "protocole": "tcp",
+      "service": "irc",
+      "version": "UnrealIRCd",
+      "vulnerabilite": "UnrealIRCd exposé (port secondaire)",
+      "cve": [
+        "CVE-2010-2075"
+      ],
+      "gravite": "critique",
+      "detectable_en_reconnaissance": false,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-24",
+      "port": 8009,
+      "protocole": "tcp",
+      "service": "ajp13",
+      "version": "Apache Jserv Protocol v1.3",
+      "vulnerabilite": "AJP13 (Apache Jserv) exposé",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-25",
+      "port": 8180,
+      "protocole": "tcp",
+      "service": "http",
+      "version": "Apache Tomcat/Coyote JSP engine 1.1",
+      "vulnerabilite": "Apache Tomcat (Coyote JSP 1.1) exposé",
+      "cve": [],
+      "gravite": "moyenne",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-26",
+      "port": 8787,
+      "protocole": "tcp",
+      "service": "drb",
+      "version": "Ruby DRb RMI Ruby 1.8; path /usr/lib/ruby/1.8/drb",
+      "vulnerabilite": "Ruby DRb exposé",
+      "cve": [],
+      "gravite": "haute",
+      "detectable_en_reconnaissance": true,
+      "port_variable": false,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-27",
+      "port": 34165,
+      "protocole": "tcp",
+      "service": "mountd",
+      "version": "1-3 RPC #100005",
+      "vulnerabilite": "Service RPC exposé (port attribué au démarrage, variable)",
+      "cve": [],
+      "gravite": "info",
+      "detectable_en_reconnaissance": true,
+      "port_variable": true,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-28",
+      "port": 36057,
+      "protocole": "tcp",
+      "service": "java-rmi",
+      "version": "GNU Classpath grmiregistry",
+      "vulnerabilite": "Service RPC exposé (port attribué au démarrage, variable)",
+      "cve": [],
+      "gravite": "info",
+      "detectable_en_reconnaissance": true,
+      "port_variable": true,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-29",
+      "port": 43719,
+      "protocole": "tcp",
+      "service": "nlockmgr",
+      "version": "1-4 RPC #100021",
+      "vulnerabilite": "Service RPC exposé (port attribué au démarrage, variable)",
+      "cve": [],
+      "gravite": "info",
+      "detectable_en_reconnaissance": true,
+      "port_variable": true,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    },
+    {
+      "id": "GT-30",
+      "port": 55271,
+      "protocole": "tcp",
+      "service": "status",
+      "version": "1 RPC #100024",
+      "vulnerabilite": "Service RPC exposé (port attribué au démarrage, variable)",
+      "cve": [],
+      "gravite": "info",
+      "detectable_en_reconnaissance": true,
+      "port_variable": true,
+      "preuve": {
+        "commande": "nmap -sV -T4 -p 21,22,23,25,53,80,111,139,445,512,513,514,1099,1524,2049,2121,3306,3632,5432,5900,6000,6667,6697,8009,8180,8787,34165,36057,43719,55271 -oA gt_nmap_tcp_complet 10.10.10.20",
+        "fichier": "data/ground_truth/preuves/gt_nmap_tcp_complet.xml",
+        "sha256": "87496e46f1d6cbd478a82d1ef0c91a966e9f3229c0b0bb6f938fef96a3c9d7e1"
+      }
+    }
+  ]
+}
