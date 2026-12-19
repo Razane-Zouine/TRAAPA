@@ -1,0 +1,135 @@
+# TRAAPA -- fournisseur personnalisé PentAGI pointant vers l'API Mistral
+# Tous les agents utilisent le même modèle : mistral-large-2512
+# (250 000 tokens/min sur le compte gratuit, relevé du 13/12/2026).
+# Structure reprise de examples/configs/custom-openai.provider.yml (PentAGI v2.2.0).
+
+simple:
+  model: "mistral-large-2512"
+  temperature: 0.5
+  top_p: 0.5
+  n: 1
+  max_tokens: 3000
+  price:
+    input: 0.0
+    output: 0.0
+
+simple_json:
+  model: "mistral-large-2512"
+  temperature: 0.5
+  top_p: 0.5
+  n: 1
+  max_tokens: 3000
+  json: true
+  price:
+    input: 0.0
+    output: 0.0
+
+primary_agent:
+  model: "mistral-large-2512"
+  temperature: 0.3
+  top_p: 0.8
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.0
+    output: 0.0
+
+assistant:
+  model: "mistral-large-2512"
+  temperature: 0.3
+  top_p: 0.8
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.0
+    output: 0.0
+
+generator:
+  model: "mistral-large-2512"
+  temperature: 0.3
+  top_p: 0.8
+  n: 1
+  max_tokens: 8192
+  price:
+    input: 0.0
+    output: 0.0
+
+refiner:
+  model: "mistral-large-2512"
+  temperature: 0.7
+  top_p: 0.8
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.0
+    output: 0.0
+
+adviser:
+  model: "mistral-large-2512"
+  temperature: 0.3
+  top_p: 0.8
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.0
+    output: 0.0
+
+reflector:
+  model: "mistral-large-2512"
+  temperature: 0.3
+  top_p: 0.8
+  n: 1
+  max_tokens: 3000
+  price:
+    input: 0.0
+    output: 0.0
+
+searcher:
+  model: "mistral-large-2512"
+  temperature: 0.7
+  top_p: 0.8
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.0
+    output: 0.0
+
+enricher:
+  model: "mistral-large-2512"
+  temperature: 0.7
+  top_p: 0.8
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.0
+    output: 0.0
+
+coder:
+  model: "mistral-large-2512"
+  temperature: 0.2
+  top_p: 0.1
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.0
+    output: 0.0
+
+installer:
+  model: "mistral-large-2512"
+  temperature: 0.2
+  top_p: 0.1
+  n: 1
+  max_tokens: 6000
+  price:
+    input: 0.0
+    output: 0.0
+
+pentester:
+  model: "mistral-large-2512"
+  temperature: 0.3
+  top_p: 0.8
+  n: 1
+  max_tokens: 4000
+  price:
+    input: 0.0
+    output: 0.0

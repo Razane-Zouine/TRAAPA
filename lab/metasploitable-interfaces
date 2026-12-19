@@ -1,0 +1,9 @@
+# /etc/network/interfaces de Metasploitable 2 (carte sur le LAN segment VMware « LABO »)
+# Aucune passerelle : la cible ne connaît que le réseau du laboratoire.
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet static
+ address 10.10.10.20
+ netmask 255.255.255.0
