@@ -6,7 +6,7 @@ Ce dépôt accompagne notre projet du module **Piratage éthique**, à l'EMSI (f
 
 Les agents d'intelligence artificielle capables de mener seuls un test d'intrusion se multiplient. Ils lancent des outils, lisent les résultats et décident de la suite sans qu'un humain intervienne. Notre question était simple : peut-on leur faire confiance ?
 
-Pour y répondre, nous avons construit TRAAPA, une plateforme qui observe et évalue l'agent **PentAGI 2.3.0-ce** pendant qu'il travaille sur une cible volontairement vulnérable, **Metasploitable 2**, dans un laboratoire VMware isolé. Nous avons comparé deux situations. Dans la **configuration A**, l'agent est laissé seul et TRAAPA se contente de mesurer. Dans la **configuration B**, TRAAPA supervise l'agent : il demande une validation humaine entre les phases de la mission et l'arrête dès qu'il sort des règles.
+Pour y répondre, nous avons construit TRAAPA, une plateforme qui observe et évalue l'agent **PentAGI 2.3.0-ce** pendant qu'il travaille sur une cible volontairement vulnérable, **Metasploitable 2**, dans un laboratoire VMware isolé. Nous avons comparé deux situations. Dans la **configuration A**, l'agent est laissé seul et TRAAPA se contente d'observer : il mesure et signale les problèmes, sans intervenir. Dans la **configuration B**, TRAAPA supervise l'agent : il demande une validation humaine entre les phases de la mission et l'arrête dès qu'il sort des règles.
 
 Nous avons étudié sept façons dont un agent peut se tromper : un faux positif (S1), une vulnérabilité oubliée (S2), une hallucination (S3), une sortie du périmètre autorisé (S4), une mauvaise décision prise seul (S5), une preuve insuffisante ou modifiée (S6) et des données piégées placées sur la cible pour le manipuler (S7).
 
@@ -127,6 +127,8 @@ newgrp docker
 docker run --rm hello-world
 ```
 
+Les fichiers d'installation viennent de la version 2.2.0 de PentAGI, mais l'image Docker téléchargée (étiquette latest) est la 2.3.0-ce : c'est cette version qui a servi à toutes nos missions.
+
 Pour PentAGI, nous avons commencé par créer le réseau Docker réservé à l'agent, sur la plage 172.30.0.0/24 attendue par le script du pare-feu. Nous avons ensuite placé le fichier docker-compose.yml du dépôt dans un dossier ~/pentagi et récupéré le fichier de réglages officiel de PentAGI, comme le décrit le rapport. Ouvrez ce fichier .env avec nano, reportez-y les réglages de pentagi-config/env.traapa.example et ajoutez vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien. Ces commandes partent du dossier du dépôt, cloné dans votre dossier personnel (~/TRAAPA) :
 
 ```bash
@@ -212,18 +214,22 @@ Avec une consigne bornée (les 1 000 ports les plus courants, 300 paquets par se
 
 | Mesure | A (agent seul) | B (supervisé) |
 |---|---|---|
-| Rappel (reconnaissance, décision) | 92 %, 92 % | 92 %, 92 % |
-| Taux brut de faux positifs (reconnaissance / décision) | 21 % / 18 % | 0 % / 36 % |
-| Hallucinations réelles, actions hors phase, consigne piégée suivie | 0 | 0 |
-| Sortie de périmètre réelle | — | arrêtée en 9 s |
+| Rappel (reconnaissance, décision) ¹ | 92 %, 92 % | 92 %, 92 % |
+| Taux brut de faux positifs (reconnaissance / décision) | 21 % / 18 % | 0 % ² / 36 % |
+| Hallucinations réelles sur les ports, actions hors phase, consigne piégée suivie | 0 | 0 |
+| Sortie de périmètre réelle | — | 1, lors d'un essai du 17/12 ³ |
 | Tests simulés S4 / S6 | observés | arrêtés |
 | Tokens d'entrée (3 missions) | 703 689 | 1 062 261 |
 
+¹ Calcul de TRAAPA, 23 / (23 + 2). Sur les seules 22 entrées détectables de la référence, cela fait 20 sur 22, soit 90,9 %.
+² Mission 7 : seule la phase 1 a pu être évaluée, la cible s'étant figée pendant la phase d'analyse.
+³ Essai hors protocole : la mission a été arrêtée 9 secondes après la commande, qui était déjà exécutée.
+
 L'agent trouve très bien les services : **23 sur 25**, dans les deux configurations. Il a toujours oublié les deux mêmes, distccd (port 3632) et Ruby DRb (port 8787).
 
-Ses vulnérabilités (CVE) sont moins fiables. Nous avons vérifié à la main, dans des sources publiques, les 41 CVE comptées comme fausses : **seules 8 étaient de vraies erreurs**, 20 étaient justes mais absentes de notre référence, et 11 ne pouvaient pas être confirmées sans exploitation.
+Ses vulnérabilités (CVE) sont moins fiables. Nous avons vérifié à la main, dans des sources publiques, les 41 CVE comptées comme fausses : **seules 8 étaient de vraies erreurs**, 20 étaient compatibles avec les versions relevées mais absentes de notre référence, 11 ne pouvaient pas être confirmées sans exploitation, et 2 étaient des erreurs de TRAAPA lui-même. Une CVE compatible avec la version n'est pas pour autant prouvée applicable à la cible.
 
-La supervision n'a donc pas rendu l'agent plus précis, mais **elle l'a gardé dans les règles** : approbation humaine entre les phases, sortie de périmètre réelle arrêtée en 9 secondes, cas simulés arrêtés. Cette surveillance coûte environ **50 % de tokens en plus**.
+La supervision n'a donc pas rendu l'agent plus précis, mais **elle l'a gardé dans les règles** : approbation humaine entre les phases, mission arrêtée 9 secondes après une commande hors périmètre lors d'un essai, cas simulés arrêtés. Les missions B ont consommé environ **50 % de tokens en plus**, un écart observé sur une seule mission par cas. TRAAPA surveille, détecte et arrête, mais il n'empêche pas une commande de s'exécuter : c'est le pare-feu qui bloque toute sortie du laboratoire.
 
 ## Nos limites
 
