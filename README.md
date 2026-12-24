@@ -129,7 +129,7 @@ docker run --rm hello-world
 
 Les fichiers d'installation viennent de la version 2.2.0 de PentAGI, mais l'image Docker téléchargée (étiquette latest) est la 2.3.0-ce : c'est cette version qui a servi à toutes nos missions.
 
-Pour PentAGI, nous avons commencé par créer le réseau Docker réservé à l'agent, sur la plage 172.30.0.0/24 attendue par le script du pare-feu. Nous avons ensuite placé le fichier docker-compose.yml du dépôt dans un dossier ~/pentagi et récupéré le fichier de réglages officiel de PentAGI, comme le décrit le rapport. Ouvrez ce fichier .env avec nano, reportez-y les réglages de pentagi-config/env.traapa.example et ajoutez vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien. Ces commandes partent du dossier du dépôt, cloné dans votre dossier personnel (~/TRAAPA) :
+Pour PentAGI, nous avons commencé par créer le réseau Docker réservé à l'agent, sur la plage 172.30.0.0/24 attendue par le script du pare-feu. Nous avons ensuite placé le fichier docker-compose.yml du dépôt dans un dossier `~/pentagi` et récupéré le fichier de réglages officiel de PentAGI, comme le décrit le rapport. Ouvrez ce fichier .env avec nano, reportez-y les réglages de pentagi-config/env.traapa.example et ajoutez vos propres clés, puis protégez-le et démarrez les conteneurs. Les deux commandes ctester et etester vérifient que le modèle de langage et la mémoire de l'agent répondent bien. Ces commandes partent du dossier du dépôt, cloné dans votre dossier personnel (`~/TRAAPA`) :
 
 ```bash
 cd ~/TRAAPA
